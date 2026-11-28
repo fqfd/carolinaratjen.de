@@ -31,7 +31,13 @@ Nicht erlaubt:
   Asset-Typen (z. B. Schriften) die Policy nur so weit wie nötig erweitern
   (z. B. `font-src 'self'`), niemals `'unsafe-inline'`, `'unsafe-eval'` oder fremde Domains.
 - Keine Inline-Styles und keine Inline-Skripte – Styles gehören nach `assets/style.css`.
-- Keine Zugangsdaten, Schlüssel oder personenbezogenen Daten committen.
+- Keine Zugangsdaten oder Schlüssel committen. Personenbezogene Daten nur, soweit sie
+  für die Webseite freigegeben sind (siehe nächster Punkt).
+- Jede HTML-Seite verlinkt im `<footer>` auf das Impressum (und, sobald vorhanden,
+  auf die Datenschutzerklärung).
+- Personenbezogene Daten im Impressum nur so übernehmen, wie sie vom Auftraggeber
+  freigegeben wurden. Freigegeben sind derzeit: Name, Anschrift, E-Mail-Adresse.
+  Die Telefonnummer ist ausdrücklich **nicht** zur Veröffentlichung freigegeben.
 - Keine Inhalte erfinden: Texte, Kontaktdaten, Impressum und Datenschutzerklärung
   nur mit Angaben verwenden, die der Auftraggeber geliefert hat.
 
@@ -39,6 +45,7 @@ Nicht erlaubt:
 
 ```
 index.html          Startseite (derzeit: „Hier entsteht eine Webseite“)
+impressum.html      Impressum (Angaben gemäß § 5 DDG)
 assets/style.css    Gemeinsames Stylesheet
 CLAUDE.md           Diese Hinweise
 ```
