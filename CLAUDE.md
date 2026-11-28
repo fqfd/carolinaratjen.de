@@ -1,0 +1,53 @@
+# Hinweise für Claude-Sessions in diesem Repository
+
+Dieses Repository enthält die Webseite **carolinaratjen.de**.
+
+## Verbindliche Regel: Die Webseite bleibt rein statisch
+
+Diese Vorgabe gilt für alle aktuellen und **alle zukünftigen Commits**. Sie darf
+nur geändert werden, wenn der Auftraggeber das ausdrücklich verlangt.
+
+Erlaubt:
+- HTML-Dateien
+- CSS-Dateien
+- Statische Assets, die im Repository liegen (Bilder, Icons, lokal gehostete Schriften, PDFs)
+
+Nicht erlaubt:
+- Serverseitiger Code jeder Art (PHP, Node.js, Python, CGI, Serverless-Funktionen usw.)
+- Datenbanken, CMS (z. B. WordPress) oder Backend-Dienste
+- Build-Schritte, Paketmanager oder Static-Site-Generatoren (kein `package.json`,
+  kein `npm`, kein Bundler) – die Dateien im Repository werden so ausgeliefert, wie sie sind
+- JavaScript (auch kein clientseitiges). Ausnahmen nur nach ausdrücklicher
+  Freigabe durch den Auftraggeber.
+- Externe Ressourcen: keine CDNs, keine Google Fonts, keine Tracking-/Analyse-Skripte,
+  keine eingebetteten Drittanbieter-Inhalte (YouTube, Maps, Social-Media-Widgets).
+  Alles wird aus diesem Repository selbst ausgeliefert.
+- Formulare, die Daten absenden
+
+## Sicherheit und Datenschutz
+
+- Die Content-Security-Policy im `<meta>`-Tag jeder HTML-Seite beibehalten
+  (`default-src 'none'; style-src 'self'; img-src 'self'; ...`). Bei neuen
+  Asset-Typen (z. B. Schriften) die Policy nur so weit wie nötig erweitern
+  (z. B. `font-src 'self'`), niemals `'unsafe-inline'`, `'unsafe-eval'` oder fremde Domains.
+- Keine Inline-Styles und keine Inline-Skripte – Styles gehören nach `assets/style.css`.
+- Keine Zugangsdaten, Schlüssel oder personenbezogenen Daten committen.
+- Keine Inhalte erfinden: Texte, Kontaktdaten, Impressum und Datenschutzerklärung
+  nur mit Angaben verwenden, die der Auftraggeber geliefert hat.
+
+## Struktur
+
+```
+index.html          Startseite (derzeit: „Hier entsteht eine Webseite“)
+assets/style.css    Gemeinsames Stylesheet
+CLAUDE.md           Diese Hinweise
+```
+
+## Lokale Vorschau
+
+Die Seite kann direkt im Browser geöffnet werden (`index.html`). Für eine
+Vorschau über HTTP genügt ein beliebiger statischer Webserver, z. B.:
+
+```bash
+python3 -m http.server 8000
+```
