@@ -48,6 +48,7 @@ index.html          Startseite (derzeit: „Hier entsteht eine Webseite“)
 impressum.html      Impressum (Angaben gemäß § 5 DDG)
 assets/style.css    Gemeinsames Stylesheet
 CLAUDE.md           Diese Hinweise
+.nojekyll           Verhindert den Jekyll-Build bei GitHub Pages (nicht löschen)
 ```
 
 ## Lokale Vorschau
