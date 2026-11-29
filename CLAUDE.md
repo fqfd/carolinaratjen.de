@@ -24,7 +24,20 @@ Nicht erlaubt:
   Alles wird aus diesem Repository selbst ausgeliefert.
 - Formulare, die Daten absenden
 
-## Sicherheit und Datenschutz
+## Hosting (Plesk)
+
+Die Produktivseite wird auf einem Plesk-Server gehostet. Dass Plesk Funktionen wie
+PHP, Node.js, Ruby, Laravel, WordPress (WP Toolkit), Datenbanken, CGI/FastCGI, SSI
+oder geplante Aufgaben anbietet, heißt **nicht**, dass sie verwendet werden dürfen:
+
+- **Kein PHP** – auch keine einzelne `.php`-Datei, kein `php.ini`/`.user.ini`.
+- Kein Node.js, Ruby, Python, CGI, SSI, keine Datenbank, kein WordPress.
+- Keine Plesk-Funktion voraussetzen, die nicht hier als genutzt dokumentiert ist.
+  Neue Plesk-Funktionen nur nach ausdrücklicher Freigabe durch den Auftraggeber
+  verwenden und dann hier eintragen.
+- Keine Server-Details (IP-Adressen, Admin-URLs, Webhook-URLs, Zugangsdaten)
+  in dieses öffentliche Repository schreiben.
+
 
 - **Das Repository ist öffentlich** und wird über GitHub Pages ausgeliefert
   (Vorschau: https://fqfd.github.io/carolinaratjen.de/, Quelle: dieser Branch, Ordner `/`).
