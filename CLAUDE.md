@@ -38,6 +38,7 @@ oder geplante Aufgaben anbietet, heißt **nicht**, dass sie verwendet werden dü
 - Keine Server-Details (IP-Adressen, Admin-URLs, Webhook-URLs, Zugangsdaten)
   in dieses öffentliche Repository schreiben.
 
+## Sicherheit und Datenschutz
 
 - **Das Repository ist öffentlich** und wird über GitHub Pages ausgeliefert
   (Vorschau: https://fqfd.github.io/carolinaratjen.de/, Quelle: dieser Branch, Ordner `/`).
