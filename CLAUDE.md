@@ -26,6 +26,11 @@ Nicht erlaubt:
 
 ## Sicherheit und Datenschutz
 
+- **Das Repository ist öffentlich** und wird über GitHub Pages ausgeliefert
+  (Vorschau: https://fqfd.github.io/carolinaratjen.de/, Quelle: dieser Branch, Ordner `/`).
+  Alles, was committet wird – auch in der Historie – ist für jeden sichtbar.
+  Daher nichts committen, was nicht veröffentlicht werden darf (Entwürfe mit
+  vertraulichem Inhalt, interne Notizen, Kundendaten, Zugangsdaten).
 - Die Content-Security-Policy im `<meta>`-Tag jeder HTML-Seite beibehalten
   (`default-src 'none'; style-src 'self'; img-src 'self'; ...`). Bei neuen
   Asset-Typen (z. B. Schriften) die Policy nur so weit wie nötig erweitern
