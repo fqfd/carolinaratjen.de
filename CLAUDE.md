@@ -60,6 +60,16 @@ oder geplante Aufgaben anbietet, heißt **nicht**, dass sie verwendet werden dü
 - Keine Inhalte erfinden: Texte, Kontaktdaten, Impressum und Datenschutzerklärung
   nur mit Angaben verwenden, die der Auftraggeber geliefert hat.
 
+## Gestaltung
+
+- Modernes, ruhiges Design: Karte mit leichtem Glas-Effekt vor weichen Farbflächen,
+  Akzentverlauf Violett → Türkis, Systemschriften (keine Webfonts von außen).
+- Alle Farben als CSS-Variablen in `:root` (`assets/style.css`); hellen und dunklen
+  Modus (`prefers-color-scheme`) immer beide pflegen.
+- Animationen nur per CSS und nur dezent; `prefers-reduced-motion` muss sie abschalten.
+- Der Domainname wird auf den Seiten nicht angezeigt (Wunsch des Auftraggebers).
+- Jede Änderung auf Smartphone-Breite (ca. 320–390 px) ohne horizontales Scrollen prüfen.
+
 ## Struktur
 
 ```

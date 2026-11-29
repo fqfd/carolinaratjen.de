@@ -6,27 +6,34 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <title>Impressum – carolinaratjen.de</title>
+  <title>Impressum</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <main class="text">
-    <p class="domain"><a href="index.html">carolinaratjen.de</a></p>
+  <main class="card text">
+    <a class="back" href="index.html"><span aria-hidden="true">←</span> Zur Startseite</a>
     <h1>Impressum</h1>
 
-    <h2>Angaben gemäß § 5 DDG</h2>
-    <p>
-      Carolina Ratjen<br>
-      Bothkamper Weg 1<br>
-      24582 Bissee<br>
-      Deutschland
-    </p>
+    <section>
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <address>
+        Carolina Ratjen<br>
+        Bothkamper Weg 1<br>
+        24582 Bissee<br>
+        Deutschland
+      </address>
+    </section>
 
-    <h2>Kontakt</h2>
-    <p>E-Mail: <a href="mailto:carolina.ratjen@web.de">carolina.ratjen@web.de</a></p>
+    <section>
+      <h2>Kontakt</h2>
+      <p>E-Mail: <a href="mailto:carolina.ratjen@web.de">carolina.ratjen@web.de</a></p>
+    </section>
   </main>
   <footer>
-    <a href="index.html">Startseite</a>
+    <nav aria-label="Rechtliches">
+      <a href="index.html">Startseite</a>
+      <a href="impressum.html" aria-current="page">Impressum</a>
+    </nav>
   </footer>
 </body>
 </html>
