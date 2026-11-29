@@ -1,6 +1,8 @@
 # Hinweise für Claude-Sessions in diesem Repository
 
-Dieses Repository enthält die Webseite **carolinaratjen.de**.
+Dieses Repository enthält die Webseite **carolinaratjen.de**. Die Seite soll später
+Yoga und psychologische Beratung vorstellen. Inhalte dazu liefert der Auftraggeber –
+bis dahin keine Texte, Angebote, Preise oder Bilder dazu erfinden.
 
 ## Verbindliche Regel: Die Webseite bleibt rein statisch
 
@@ -46,9 +48,8 @@ oder geplante Aufgaben anbietet, heißt **nicht**, dass sie verwendet werden dü
   Daher nichts committen, was nicht veröffentlicht werden darf (Entwürfe mit
   vertraulichem Inhalt, interne Notizen, Kundendaten, Zugangsdaten).
 - Die Content-Security-Policy im `<meta>`-Tag jeder HTML-Seite beibehalten
-  (`default-src 'none'; style-src 'self'; img-src 'self'; ...`). Bei neuen
-  Asset-Typen (z. B. Schriften) die Policy nur so weit wie nötig erweitern
-  (z. B. `font-src 'self'`), niemals `'unsafe-inline'`, `'unsafe-eval'` oder fremde Domains.
+  (`default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; ...`). Bei neuen
+  Asset-Typen die Policy nur so weit wie nötig erweitern, niemals `'unsafe-inline'`, `'unsafe-eval'` oder fremde Domains.
 - Keine Inline-Styles und keine Inline-Skripte – Styles gehören nach `assets/style.css`.
 - Keine Zugangsdaten oder Schlüssel committen. Personenbezogene Daten nur, soweit sie
   für die Webseite freigegeben sind (siehe nächster Punkt).
@@ -60,23 +61,53 @@ oder geplante Aufgaben anbietet, heißt **nicht**, dass sie verwendet werden dü
 - Keine Inhalte erfinden: Texte, Kontaktdaten, Impressum und Datenschutzerklärung
   nur mit Angaben verwenden, die der Auftraggeber geliefert hat.
 
-## Gestaltung
+## Gestaltung (Hallmark, Theme „Hedgerow“)
 
-- Modernes, ruhiges Design: Karte mit leichtem Glas-Effekt vor weichen Farbflächen,
-  Akzentverlauf Violett → Türkis, Systemschriften (keine Webfonts von außen).
-- Alle Farben als CSS-Variablen in `:root` (`assets/style.css`); hellen und dunklen
-  Modus (`prefers-color-scheme`) immer beide pflegen.
-- Animationen nur per CSS und nur dezent; `prefers-reduced-motion` muss sie abschalten.
+Das Design folgt dem Skill **Hallmark** (https://github.com/nutlope/hallmark,
+geprüfter Stand: Commit `04977e1`), Theme **Hedgerow**, Farbvariante `hedge`.
+
+- Immer dunkel: tiefes Blattgrün als Grund, Cremeweiß als Schrift, ein Hellgrün
+  (Chartreuse) als einziger Akzent. Es gibt bewusst **keinen** hellen Modus.
+- Schriften: **Prata** (Überschriften, nur Gewicht 400) und **Manrope** (Text).
+  Beide liegen in `assets/fonts/` und stehen unter der SIL Open Font License 1.1
+  (`assets/fonts/OFL-*.txt` – die Lizenzdateien nicht entfernen).
+  **Niemals** Google Fonts, Fontshare o. Ä. einbinden, auch wenn Hallmark das vorschlägt.
+  Neue Schriften nur nach Lizenzprüfung (Selbsthosten muss erlaubt sein).
+- `assets/tokens.css` und `assets/base.css` stammen aus `theme.mjs scaffold hedgerow`
+  und werden nicht von Hand umgebaut. Seitenspezifisches steht in `assets/style.css`.
+- Die ersten Zeilen von `assets/style.css` sind der Hallmark-Stempel; bei
+  Designänderungen aktualisieren.
+- Hallmark-Regeln, die hier gelten: alle Farben/Schriften über Tokens, kein
+  `transition: all`, `overflow-x: clip` statt `hidden`, kein Eyebrow/Label in
+  gesperrten Großbuchstaben, keine Statuspunkte, keine Pfeile direkt am Linktext,
+  kein Lila-Blau-Verlauf, keine erfundenen Zahlen/Zitate/Logos.
+- Was Hallmark sonst mitbringt, aber hier **nicht** erlaubt ist: das Bild-Slot-Skript
+  (`hallmarkSlots`), Bilder von fremden Servern, Canvas-/JS-Effekte.
 - Der Domainname wird auf den Seiten nicht angezeigt (Wunsch des Auftraggebers).
-- Jede Änderung auf Smartphone-Breite (ca. 320–390 px) ohne horizontales Scrollen prüfen.
+- Vor jedem Commit prüfen: Linter ohne Fehler, kein horizontales Scrollen bei 320–390 px.
+
+Linter ausführen (Hallmark außerhalb des Repositorys klonen; der Linter schreibt
+einen Ordner `.hallmark/` ins aktuelle Verzeichnis, der nicht committet wird):
+
+```bash
+git clone https://github.com/nutlope/hallmark.git /tmp/hallmark
+```
+
+```bash
+node /tmp/hallmark/skills/hallmark/scripts/sloplint.mjs index.html impressum.html --genre editorial
+```
 
 ## Struktur
 
 ```
 index.html          Startseite (derzeit: „Hier entsteht eine Webseite“)
 impressum.html      Impressum (Angaben gemäß § 5 DDG)
-assets/style.css    Gemeinsames Stylesheet
+assets/style.css    Seiten-Stylesheet (Hallmark-Stempel, importiert tokens.css und base.css)
+assets/tokens.css   Hedgerow-Farben, Schriften, Abstände (aus Hallmark-Scaffold)
+assets/base.css     Grundregeln (aus Hallmark-Scaffold)
+assets/fonts/       Prata und Manrope (woff2) mit OFL-Lizenzdateien
 CLAUDE.md           Diese Hinweise
+.gitignore          Hält .hallmark/ (Linter-Ausgabe) aus dem Repository
 .nojekyll           Verhindert den Jekyll-Build bei GitHub Pages (nicht löschen)
 ```
 

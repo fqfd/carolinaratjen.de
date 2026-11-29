@@ -1,250 +1,146 @@
-/* Farben und Flächen – hell (Standard) */
-:root {
-  --bg: #f5f6fa;
-  --fg: #12141c;
-  --muted: #5a6172;
-  --accent-1: #5b4cf0;
-  --accent-2: #0ea5b7;
-  --blob-1: rgba(91, 76, 240, 0.28);
-  --blob-2: rgba(14, 165, 183, 0.24);
-  --card-bg: rgba(255, 255, 255, 0.62);
-  --card-border: rgba(18, 20, 28, 0.08);
-  --card-shadow: 0 24px 60px -24px rgba(18, 20, 28, 0.18);
-  --badge-bg: rgba(91, 76, 240, 0.1);
-  --line: rgba(18, 20, 28, 0.08);
-  --radius: 1.5rem;
-  color-scheme: light;
+/* Hallmark · shape: Letter · genre: editorial · theme: Hedgerow (deal 2/3, seed yoga-psychological-counselling-practice-c4e9·58b99edc·2026-11-29·r0) · redesign: full
+ * hero: Poster · nav: none · footer: one quiet row under a hairline · imagery: none · signature: the notice set as one Prata sentence at display size on the green · hedgerow: hedge
+ * axes: dark/high-contrast-serif/chromatic-green · posture: drenched · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S3 R5 V4 · weakest: S, the copy is a generic notice the owner wants kept verbatim; carried by the green and Prata instead of adding words */
+/* Hallmark · copy: verbatim · fonts self-hosted (assets/fonts, SIL OFL 1.1) instead of Google Fonts: the repo forbids third-party requests · no script: the repo forbids JavaScript */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* Schriften, lokal ausgeliefert (Lizenzen in assets/fonts/OFL-*.txt) */
+@font-face {
+  font-family: "Prata";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/prata-latin-400-normal.woff2") format("woff2");
 }
 
-/* Dunkelmodus */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0a0c12;
-    --fg: #eceef5;
-    --muted: #9ba3b5;
-    --accent-1: #a397ff;
-    --accent-2: #4dd4e3;
-    --blob-1: rgba(120, 104, 255, 0.26);
-    --blob-2: rgba(34, 190, 210, 0.18);
-    --card-bg: rgba(22, 25, 36, 0.6);
-    --card-border: rgba(255, 255, 255, 0.08);
-    --card-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
-    --badge-bg: rgba(163, 151, 255, 0.12);
-    --line: rgba(255, 255, 255, 0.08);
-    color-scheme: dark;
-  }
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("./fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
-html { overflow-x: hidden; }
-
+/* Seitenaufbau: Inhalt oben, Fußzeile unten */
 body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   min-height: 100vh;
   min-height: 100dvh;
-  margin: 0;
-  padding: 1rem;
-  overflow-x: hidden;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
   line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
 }
 
-/* Weiche Farbflächen im Hintergrund */
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  z-index: -1;
-  width: 70vmax;
-  height: 70vmax;
-  border-radius: 50%;
-  filter: blur(60px);
-  pointer-events: none;
-  animation: drift 24s ease-in-out infinite alternate;
+/* Startseite: ein Satz auf dem Grün */
+.hero {
+  display: grid;
+  align-content: end;
+  gap: var(--space-xl);
+  padding-block: var(--space-4xl) var(--space-3xl);
 }
 
-body::before {
-  top: -35vmax;
-  left: -25vmax;
-  background: radial-gradient(circle, var(--blob-1) 0%, transparent 65%);
+.hero h1 {
+  max-width: 14ch;
+  font-size: clamp(3rem, 7vw + 1rem, 7.5rem);
+  line-height: 1.02;
 }
 
-body::after {
-  right: -30vmax;
-  bottom: -40vmax;
-  background: radial-gradient(circle, var(--blob-2) 0%, transparent 65%);
-  animation-delay: -12s;
+.hero .lead {
+  max-width: 36ch;
+  color: var(--color-ink-2);
 }
 
-@keyframes drift {
-  from { transform: translate(0, 0) scale(1); }
-  to   { transform: translate(6vmax, 4vmax) scale(1.08); }
-}
-
-/* Karte */
-main {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 44rem;
-  margin: auto 0;
-}
-
-.card {
-  padding: clamp(2rem, 6vw, 3.5rem);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  background: var(--card-bg);
-  box-shadow: var(--card-shadow);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-}
-
-/* Startseite */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  align-self: flex-start;
-  margin: 0 0 1.75rem;
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  background: var(--badge-bg);
-  color: var(--accent-1);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.dot {
-  position: relative;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--accent-2);
-}
-
-.dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--accent-2);
-  animation: pulse 2s ease-out infinite;
-}
-
-@keyframes pulse {
-  from { transform: scale(1);   opacity: 0.6; }
-  to   { transform: scale(3);   opacity: 0; }
-}
-
-h1 {
-  margin: 0 0 1.25rem;
-  font-size: clamp(2.25rem, 8vw, 4.25rem);
-  font-weight: 750;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-}
-
-.accent {
-  background: linear-gradient(120deg, var(--accent-1), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.lead {
-  max-width: 32rem;
-  margin: 0;
-  color: var(--muted);
-  font-size: clamp(1.0625rem, 2.4vw, 1.25rem);
-}
-
-/* Textseiten (Impressum) */
-.text h1 {
-  font-size: clamp(2rem, 6vw, 3rem);
-  margin-bottom: 0.5rem;
+/* Impressum: Zeilen wie in einem Bestimmungsbuch */
+.doc {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xl);
+  padding-block: var(--space-2xl) var(--space-3xl);
 }
 
 .back {
-  align-self: flex-start;
-  margin-bottom: 2rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
+  justify-self: start;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
   text-decoration: none;
 }
 
-.back:hover,
-.back:focus-visible { color: var(--accent-1); }
-
-section {
-  padding-top: 1.5rem;
-  margin-top: 1.5rem;
-  border-top: 1px solid var(--line);
+.doc h1 {
+  font-size: var(--text-display-s);
 }
 
-h2 {
-  margin: 0 0 0.5rem;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.rows {
+  border-top: 1.5px solid var(--color-accent);
 }
 
-section p,
-address {
-  margin: 0;
-  font-size: 1.0625rem;
+.row {
+  display: grid;
+  gap: var(--space-sm);
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.row h2 {
+  max-width: none;
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.row address,
+.row p {
+  color: var(--color-ink-2);
   font-style: normal;
 }
 
-a {
-  color: var(--accent-1);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--gap-columns);
+    padding-block: var(--space-xl);
+  }
 }
 
-a:focus-visible {
-  outline: 2px solid var(--accent-1);
-  outline-offset: 3px;
-  border-radius: 4px;
+/* Links */
+.doc a:not(.back) {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-accent);
+}
+
+a {
+  transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+a:hover {
+  color: var(--color-accent-2);
+}
+
+a:active {
+  color: var(--color-accent);
 }
 
 /* Fußzeile */
-footer {
-  padding: 1.5rem 0 0.5rem;
-  font-size: 0.875rem;
+.site-footer {
+  padding-block: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
 }
 
-footer nav {
+.site-footer nav {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
 }
 
-footer a {
-  color: var(--muted);
+.site-footer a {
+  color: var(--color-muted);
+  font-weight: 500;
   text-decoration: none;
 }
 
-footer a:hover,
-footer a:focus-visible,
-footer a[aria-current="page"] { color: var(--fg); }
-
-/* Bewegung reduzieren, wenn vom System gewünscht */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-  }
+.site-footer a[aria-current="page"] {
+  color: var(--color-ink);
 }

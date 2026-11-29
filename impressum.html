@@ -3,33 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
+  <meta name="description" content="Impressum mit den Angaben gemäß § 5 DDG.">
+  <meta name="theme-color" content="#032615">
   <title>Impressum</title>
+  <link rel="preload" href="assets/fonts/prata-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <main class="card text">
-    <a class="back" href="index.html"><span aria-hidden="true">←</span> Zur Startseite</a>
+  <main class="container doc">
+    <a class="back" href="index.html">Zur Startseite</a>
     <h1>Impressum</h1>
 
-    <section>
-      <h2>Angaben gemäß § 5 DDG</h2>
-      <address>
-        Carolina Ratjen<br>
-        Bothkamper Weg 1<br>
-        24582 Bissee<br>
-        Deutschland
-      </address>
-    </section>
+    <div class="rows">
+      <section class="row">
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <address>
+          Carolina Ratjen<br>
+          Bothkamper Weg 1<br>
+          24582 Bissee<br>
+          Deutschland
+        </address>
+      </section>
 
-    <section>
-      <h2>Kontakt</h2>
-      <p>E-Mail: <a href="mailto:carolina.ratjen@web.de">carolina.ratjen@web.de</a></p>
-    </section>
+      <section class="row">
+        <h2>Kontakt</h2>
+        <p>E-Mail: <a href="mailto:carolina.ratjen@web.de">carolina.ratjen@web.de</a></p>
+      </section>
+    </div>
   </main>
-  <footer>
+  <footer class="container site-footer">
     <nav aria-label="Rechtliches">
       <a href="index.html">Startseite</a>
       <a href="impressum.html" aria-current="page">Impressum</a>
