@@ -9,7 +9,7 @@ keine externen Ressourcen; Schriften selbst gehostet). Derzeit wird eine Platzha
 - `main` – Produktion (Plesk)
 - `testing` – Vorschau über GitHub Pages: https://fqfd.github.io/carolinaratjen.de/
 
-Änderungen laufen über einen Arbeits-Branch → Pull Request nach `testing` →
-Prüfung in der Vorschau → Pull Request von `testing` nach `main`.
+Änderungen kommen immer zuerst nach `testing`, werden in der Vorschau geprüft
+und erst nach Freigabe nach `main` übernommen.
 
 Verbindliche Vorgaben für die weitere Entwicklung stehen in [CLAUDE.md](CLAUDE.md).

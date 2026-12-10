@@ -44,16 +44,27 @@ oder geplante Aufgaben anbietet, heißt **nicht**, dass sie verwendet werden dü
 
 | Branch | Zweck | Ausgeliefert über |
 |---|---|---|
-| `main` | Produktion | Plesk (Produktivseite) |
-| `testing` | Vorschau und Abnahme | GitHub Pages |
-| Arbeits-Branches (z. B. `claude/…`) | einzelne Änderungen | – |
+| `main` | Produktion (Standard-Branch) | Plesk (Produktivseite) |
+| `testing` | Vorschau und Abnahme | GitHub Pages: https://fqfd.github.io/carolinaratjen.de/ |
 
-- Änderungen entstehen immer auf einem Arbeits-Branch, nie direkt auf `main` oder `testing`.
-- Ablauf: Arbeits-Branch → Pull Request nach `testing` → in der GitHub-Pages-Vorschau
-  prüfen → Pull Request von `testing` nach `main` → live.
-- Nach `main` kommt nur, was vorher auf `testing` geprüft wurde.
-- Nicht direkt auf `main` oder `testing` pushen und dort keine Historie umschreiben
-  (kein Force-Push, kein Rebase).
+Verbindlicher Ablauf für jede Änderung:
+
+1. Änderungen kommen **immer zuerst nach `testing`** (committen und nach `testing` pushen).
+   Nie direkt nach `main`.
+2. Danach dem Auftraggeber **immer den Vorschau-Link** ausgeben:
+   https://fqfd.github.io/carolinaratjen.de/ – bei Änderungen an einer bestimmten Seite
+   zusätzlich deren direkten Link (z. B. https://fqfd.github.io/carolinaratjen.de/impressum.html).
+   Hinweis: GitHub Pages braucht nach dem Push oft einige Minuten, bis der neue Stand sichtbar ist.
+3. Dann **fragen, ob `testing` nach `main` gemergt werden soll**.
+4. Nach `main` nur nach ausdrücklicher Bestätigung durch den Auftraggeber, und nur den
+   geprüften Stand von `testing` (Fast-Forward von `testing` nach `main`).
+
+Weitere Regeln:
+
+- Keine weiteren Branches dauerhaft auf GitHub anlegen. Falls die Umgebung einen
+  Arbeits-Branch (z. B. `claude/…`) vorgibt, ihn nach der Übernahme nach `testing` auf
+  GitHub wieder löschen.
+- Auf `main` und `testing` keine Historie umschreiben (kein Force-Push, kein Rebase).
 - Auch `testing` ist öffentlich (Repository und Pages-Vorschau). Vertrauliches gehört
   auf keinen Branch.
 - Wie `main` auf den Plesk-Server gelangt, ist hier noch nicht dokumentiert. Keine
