@@ -1,10 +1,19 @@
 /* Hallmark · shape: Letter · genre: editorial · theme: Hedgerow (deal 2/3, seed yoga-psychological-counselling-practice-c4e9·58b99edc·2026-11-29·r0) · redesign: full
- * hero: Poster · nav: none · footer: one quiet row under a hairline · imagery: none · signature: the notice set as one Prata sentence at display size on the green · hedgerow: hedge
+ * hero: Poster · nav: none · footer: one quiet row under a hairline · imagery: none · signature: the notice set as one Prata sentence at display size on the green · hedgerow: hedge, recoloured red on request (tokens overridden below)
  * axes: dark/high-contrast-serif/chromatic-green · posture: drenched · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S3 R5 V4 · weakest: S, the copy is a generic notice the owner wants kept verbatim; carried by the green and Prata instead of adding words */
 /* Hallmark · copy: verbatim · fonts self-hosted (assets/fonts, SIL OFL 1.1) instead of Google Fonts: the repo forbids third-party requests · no script: the repo forbids JavaScript */
 @import url("./tokens.css");
 @import url("./base.css");
+
+/* Farbvariante Rot (Wunsch der Auftraggeberin): überschreibt die Hedgerow-Farbtokens.
+   Dunkles Rot als Grund, Cremeweiß als Schrift, helles Rosé als einziger Akzent. */
+:root {
+  --color-paper: oklch(30% 0.11 25); --color-paper-2: oklch(25% 0.095 25); --color-paper-3: oklch(35% 0.11 25);
+  --color-ink: oklch(94% 0.02 70); --color-ink-2: oklch(86% 0.04 40); --color-muted: oklch(76% 0.06 30);
+  --color-rule: oklch(42% 0.11 25);
+  --color-accent: oklch(84% 0.09 20); --color-accent-2: oklch(90% 0.06 20); --color-accent-deep: oklch(52% 0.16 25); --color-accent-ink: oklch(25% 0.09 25); --color-focus: oklch(90% 0.06 20);
+}
 
 /* Schriften, lokal ausgeliefert (Lizenzen in assets/fonts/OFL-*.txt) */
 @font-face {

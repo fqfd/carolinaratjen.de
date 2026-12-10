@@ -97,15 +97,17 @@ Weitere Regeln:
 Das Design folgt dem Skill **Hallmark** (https://github.com/nutlope/hallmark,
 geprüfter Stand: Commit `04977e1`), Theme **Hedgerow**, Farbvariante `hedge`.
 
-- Immer dunkel: tiefes Blattgrün als Grund, Cremeweiß als Schrift, ein Hellgrün
-  (Chartreuse) als einziger Akzent. Es gibt bewusst **keinen** hellen Modus.
+- Immer dunkel: **tiefes Rot** als Grund, Cremeweiß als Schrift, ein helles Rosé
+  als einziger Akzent (Wunsch der Auftraggeberin, Dez. 2026; ursprünglich Hedgerow-Grün).
+  Die roten Farbwerte stehen als Token-Überschreibung oben in `assets/style.css`;
+  `<meta name="theme-color">` passend halten. Es gibt bewusst **keinen** hellen Modus.
 - Schriften: **Prata** (Überschriften, nur Gewicht 400) und **Manrope** (Text).
   Beide liegen in `assets/fonts/` und stehen unter der SIL Open Font License 1.1
   (`assets/fonts/OFL-*.txt` – die Lizenzdateien nicht entfernen).
   **Niemals** Google Fonts, Fontshare o. Ä. einbinden, auch wenn Hallmark das vorschlägt.
   Neue Schriften nur nach Lizenzprüfung (Selbsthosten muss erlaubt sein).
 - `assets/tokens.css` und `assets/base.css` stammen aus `theme.mjs scaffold hedgerow`
-  und werden nicht von Hand umgebaut. Seitenspezifisches steht in `assets/style.css`.
+  und werden nicht von Hand umgebaut (Farbänderungen als Überschreibung in `style.css`). Seitenspezifisches steht in `assets/style.css`.
 - Die ersten Zeilen von `assets/style.css` sind der Hallmark-Stempel; bei
   Designänderungen aktualisieren.
 - Hallmark-Regeln, die hier gelten: alle Farben/Schriften über Tokens, kein
