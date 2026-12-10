@@ -40,10 +40,30 @@ oder geplante Aufgaben anbietet, heißt **nicht**, dass sie verwendet werden dü
 - Keine Server-Details (IP-Adressen, Admin-URLs, Webhook-URLs, Zugangsdaten)
   in dieses öffentliche Repository schreiben.
 
+## Branches und Ablauf
+
+| Branch | Zweck | Ausgeliefert über |
+|---|---|---|
+| `main` | Produktion | Plesk (Produktivseite) |
+| `testing` | Vorschau und Abnahme | GitHub Pages |
+| Arbeits-Branches (z. B. `claude/…`) | einzelne Änderungen | – |
+
+- Änderungen entstehen immer auf einem Arbeits-Branch, nie direkt auf `main` oder `testing`.
+- Ablauf: Arbeits-Branch → Pull Request nach `testing` → in der GitHub-Pages-Vorschau
+  prüfen → Pull Request von `testing` nach `main` → live.
+- Nach `main` kommt nur, was vorher auf `testing` geprüft wurde.
+- Nicht direkt auf `main` oder `testing` pushen und dort keine Historie umschreiben
+  (kein Force-Push, kein Rebase).
+- Auch `testing` ist öffentlich (Repository und Pages-Vorschau). Vertrauliches gehört
+  auf keinen Branch.
+- Wie `main` auf den Plesk-Server gelangt, ist hier noch nicht dokumentiert. Keine
+  automatische Auslieferung (z. B. Git-Anbindung in Plesk, Webhooks, GitHub Actions)
+  einrichten oder voraussetzen ohne ausdrückliche Freigabe durch den Auftraggeber.
+
 ## Sicherheit und Datenschutz
 
 - **Das Repository ist öffentlich** und wird über GitHub Pages ausgeliefert
-  (Vorschau: https://fqfd.github.io/carolinaratjen.de/, Quelle: dieser Branch, Ordner `/`).
+  (Vorschau: https://fqfd.github.io/carolinaratjen.de/, Quelle: Branch `testing`, Ordner `/`).
   Alles, was committet wird – auch in der Historie – ist für jeden sichtbar.
   Daher nichts committen, was nicht veröffentlicht werden darf (Entwürfe mit
   vertraulichem Inhalt, interne Notizen, Kundendaten, Zugangsdaten).
